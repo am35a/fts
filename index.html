@@ -72,7 +72,9 @@ button{font-family:inherit}
 .msg.user .bubble{background:var(--accent);color:#fff;border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13px;line-height:1.45;max-width:88%}
 .msg.sys .bubble{background:#f8fafc;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:12px 13px;font-size:13px;line-height:1.5;color:var(--text);max-width:100%;min-width:0;overflow-wrap:anywhere}
 .msg-title{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:5px}
-.msg-actions{margin-top:9px}
+.chat-variant{padding:8px 10px;border-radius:10px}
+.chat-variant + .chat-variant{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.chat-variant.active{background:#eef2ff}
 .msg .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .msg .chip{font-size:12px;padding:5px 9px}
 .modal-backdrop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(16,24,40,.35);z-index:40}
@@ -92,15 +94,7 @@ button{font-family:inherit}
 .hero p{color:var(--muted);font-size:14px;margin:0}
 .hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .hero-row h1{margin:0}
-.ask{display:flex;gap:10px;margin:20px 0 4px}
-.ask input{flex:1;padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink)}
-.ask input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0e7ff}
 .hint-msg{display:none;font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 12px;margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.qcard{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-.qcard:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-1px)}
-.qcard .num{width:28px;height:28px;border-radius:50%;background:var(--accent-2);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
-.qcard .text{font-size:14px;line-height:1.45;color:var(--ink)}
 
 /* Кнопки */
 .btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:600;cursor:pointer}
@@ -240,7 +234,6 @@ tbody tr:last-child td{border-bottom:none}
           <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#4f46e5"/><path d="M8 9l6 11 6-11" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>Вектор.Аналитик<small>аналитика группы</small></div>
         </div>
-        <button class="side-item active" id="navHome" style="display:none" onclick="goHome()">Аналитик</button>
         <button class="side-item" id="navLib" onclick="showLibrary()">Библиотека отчётов</button>
         <div class="side-title">Типовые отчёты</div>
         <button class="side-item" disabled>Движение денежных средств</button>
@@ -251,19 +244,6 @@ tbody tr:last-child td{border-bottom:none}
       </aside>
 
       <div class="content">
-        <div id="view-home" class="view active">
-          <div class="hero">
-            <h1>Добрый день, Артур</h1>
-            <p>Задайте вопрос о финансах группы обычными словами — система подберёт данные, покажет расчёт и объяснит вывод.</p>
-          </div>
-          <div class="ask">
-            <input id="questionInput" type="text" placeholder="Например: почему в III квартале не хватило средств на налоги?" aria-label="Вопрос">
-            <button class="btn" onclick="ask()">Спросить</button>
-          </div>
-          <div class="hint-msg" id="askHint"></div>
-          <div class="cards" id="questionCards"></div>
-        </div>
-
         <div id="view-answer" class="view"></div>
         <div id="view-library" class="view"></div>
       </div>
@@ -315,23 +295,26 @@ tbody tr:last-child td{border-bottom:none}
   <section id="tab-spec" class="tab-panel">
     <div class="spec">
       <h2>Описание для разработки</h2>
-      <p class="lead">Прототип аналитической системы «Вектор.Аналитик» для группы из шести компаний. Десктоп 1440 px, ванильный JS, офлайн.</p>
+      <p class="lead">Прототип аналитической системы «Вектор.Аналитик» для группы из шести компаний. Десктоп 1440 px, ванильный JS, офлайн. Стартовый экран — «Библиотека отчётов»; ассистент — выдвижная панель.</p>
 
-      <h3>Экраны (3 уникальных)</h3>
+      <h3>Экраны и слои</h3>
       <ul>
-        <li><b>«Аналитик»</b> — сайдбар (логотип, «Типовые отчёты», «Мои отчёты»), приветствие, поле ввода вопроса, пять карточек-подсказок.</li>
-        <li><b>«Ответ»</b> — универсальный макет для всех пяти вопросов: краткий ответ, ключевые показатели, визуализация, «На чём основан вывод», бейджи качества, чипы уточнений, рекомендация (только вопросы 1 и 5), «Сохранить как отчёт».</li>
-        <li><b>«Библиотека отчётов»</b> — типовые отчёты как неактивные заглушки и сохранённые пользователем отчёты (кликабельные).</li>
+        <li><b>«Библиотека отчётов»</b> — стартовый экран: типовые отчёты («Налоговый календарь» — рабочий, «Движение денежных средств» — заглушка), «Мои отчёты» (сохранённые и пользовательские, кликабельные), кнопка «Создать отчёт».</li>
+        <li><b>«Ответ»</b> — универсальный макет для всех пяти вопросов и типового «Налогового календаря»: заголовок, плашка «Отчёт не сохранён» (только для несохранённых), «Краткий ответ», ключевые показатели, визуализация, «На чём основан вывод», «Качество данных», «Уточнить ответ», рекомендация (только вопросы 1 и 5), «Сохранить как отчёт»; возврат — всегда «← К библиотеке».</li>
+        <li><b>«Ассистент»</b> — выдвижная панель (кнопка запуска поверх макета): чат текущей сессии, все варианты краткого ответа с кнопками-переключателями, intro с чипами быстрых вопросов, «сброс сессии».</li>
+        <li><b>«Создать отчёт»</b> — модальное окно поверх библиотеки: название отчёта и выбор «на основе вопроса».</li>
       </ul>
 
       <h3>Логика</h3>
       <ul>
-        <li>Вопрос выбирается карточкой или вводом в поле. Ввод сопоставляется по ключевым словам; при отсутствии совпадения показывается мягкий ответ: «В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них».</li>
-        <li>Данные — шесть компаний, II–III кварталы 2026 года. Пустая ячейка — «нет данных» (—), не ноль; в суммы не включается.</li>
-        <li>Суммы, отклонения и доли считаются только по заполненным ячейкам; неполные периоды помечаются отдельно.</li>
+        <li>Вопрос выбирается карточкой, вводом в поле или из ассистента. Ввод сопоставляется по ключевым словам; при отсутствии совпадения показывается мягкий ответ: «В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них».</li>
+        <li>Сессии ассистента разделены по контексту: библиотека (`library`), типовой отчёт (`typical:tax`), сохранённый отчёт (`saved:<key>`), вопрос (`question:<qid>`). История хранится в памяти, intro с чипами — только для типового и сохранённого отчёта, «сброс сессии» очищает историю текущего контекста.</li>
+        <li>Типовой отчёт «Налоговый календарь» — таблица налогов III квартала по компаниям с итогами, пенями и статусами (разрыв / уплачено в срок / неполный период).</li>
+        <li>«Создать отчёт» создаёт пользовательский отчёт (`custom:<n>`), показывается как обычный ответ с подписью «Пользовательский отчёт» в библиотеке.</li>
+        <li>Данные — шесть компаний, II–III кварталы 2026 года. Пустая ячейка — «нет данных» (—), не ноль; в суммы не включается. Суммы, отклонения и доли считаются только по заполненным ячейкам; неполные периоды помечаются отдельно.</li>
         <li>Уточнения: вопрос 1 — «Показать только ВекторТорг» (ДЗ 95 → 330 млн ₽, ≈215 млн ₽ — «Меридиан», отсрочка 90 дней); вопрос 3 — «Без учёта неполных данных» (исключить Сервис и Агро, пересчитать суммы, показать ограничение выборки). Уточнение — состояние экрана ответа, не новый экран.</li>
-        <li>Рекомендации — только на вопросах 1 и 5, с обоснованием данными и кнопками «Принять» / «Отклонить»; решение фиксируется в состоянии сессии.</li>
-        <li>«Сохранить как отчёт» — отчёт появляется в «Мои отчёты» и в библиотеке, показывается тост «Отчёт сохранён»; повторный клик открывает тот же ответ с учётом уточнения.</li>
+        <li>Рекомендации — только на вопросах 1 и 5, с обоснованием данными и кнопками «Принять» / «Отклонить»; решение фиксируется в состоянии.</li>
+        <li>«Сохранить как отчёт» — отчёт появляется в «Мои отчёты» и в библиотеке, показывается тост «Отчёт сохранён»; повторный клик открывает тот же ответ с учётом уточнения. Для несохранённых ответов над «Кратким ответом» висит плашка «Отчёт не сохранён»; после сохранения исчезает.</li>
       </ul>
 
       <h3>Правила и проверки</h3>
@@ -345,7 +328,7 @@ tbody tr:last-child td{border-bottom:none}
 
       <h3>Состояния</h3>
       <ul>
-        <li>Главная; ответ; уточнённый ответ (вопросы 1 и 3); рекомендация принята / отклонена; отчёт сохранён; библиотека отчётов; произвольный ввод — подсказка.</li>
+        <li>Библиотека отчётов (старт); ответ несохранённый (плашка) и сохранённый (кнопка «Отчёт сохранён»); типовой отчёт; уточнённый ответ (вопросы 1 и 3); рекомендация принята / отклонена; пользовательский отчёт; панель ассистента (сессия по контексту, intro, сброс); модалка создания; произвольный ввод — подсказка.</li>
       </ul>
 
       <h3>Критерии готовности</h3>
@@ -353,7 +336,10 @@ tbody tr:last-child td{border-bottom:none}
         <li>Все пять вопросов открываются и содержат все блоки (а)–(з).</li>
         <li>Уточнения на вопросах 1 и 3 перестраивают текст и визуализацию.</li>
         <li>«Принять» / «Отклонить» меняют состояние рекомендации.</li>
-        <li>«Сохранить как отчёт» добавляет отчёт в сайдбар и библиотеку; повторное открытие работает.</li>
+        <li>«Сохранить как отчёт» добавляет отчёт в сайдбар и библиотеку; повторное открытие работает; плашка несохранённого ответа исчезает после сохранения.</li>
+        <li>Ассистент ведёт отдельные сессии по контексту, показывает intro и все варианты краткого ответа с переключателями, поддерживает «сброс сессии».</li>
+        <li>«Создать отчёт» через модалку добавляет пользовательский отчёт в библиотеку.</li>
+        <li>Типовой «Налоговый календарь» открывается и показывает таблицу с итогами и статусами; возврат — «← К библиотеке».</li>
         <li>Файл открывается без интернета, без внешних ресурсов; макет 1440 px; системные шрифты.</li>
       </ul>
     </div>
@@ -453,46 +439,12 @@ function toast(msg){
 
 /* ---------- Навигация ---------- */
 function showView(v){
-  ['home','answer','library'].forEach(x=>{
+  ['answer','library'].forEach(x=>{
     document.getElementById('view-'+x).classList.toggle('active', x===v);
   });
-  document.getElementById('navHome').classList.toggle('active', v==='home'||v==='answer');
   document.getElementById('navLib').classList.toggle('active', v==='library');
   document.getElementById('navTax').classList.remove('active');
   document.querySelector('.content').scrollTop = 0;
-}
-function goHome(){ state.qid=null; state.reportViewKey=null; switchSession('home',{title:'Вопросы финансового директора',kind:'default'}); showView('home'); refreshAssistant(); }
-function openQuestion(qid){
-  state.qid = qid;
-  state.refined[qid] = false;
-  state.reportViewKey = null;
-  switchSession('question:'+qid,{title:QTITLES[qid],kind:'answer'});
-  renderAnswer();
-  showView('answer');
-  refreshAssistant();
-}
-
-/* ---------- Карточки ---------- */
-function renderCards(){
-  const box = document.getElementById('questionCards');
-  box.innerHTML = CARDS.map(c=>`
-    <button class="qcard" onclick="openQuestion(${c.n})">
-      <span class="num">${c.n}</span>
-      <span class="text">${c.text}</span>
-    </button>`).join('');
-}
-
-/* ---------- Ввод вопроса ---------- */
-function ask(){
-  const q = document.getElementById('questionInput').value.trim();
-  const hint = document.getElementById('askHint');
-  if(!q){ hint.textContent='Введите вопрос или выберите карточку-подсказку.'; hint.style.display='block'; return; }
-  const qid = matchQuestion(q);
-  if(qid){ hint.style.display='none'; openQuestion(qid); }
-  else{
-    hint.textContent='В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них.';
-    hint.style.display='block';
-  }
 }
 
 /* ---------- Визуализации ---------- */
@@ -613,7 +565,7 @@ function getAnswer(qid, refined){
           {t:'neutral', x:'Уточнение: только ВекторТорг'},
           {t:'danger', x:'Данные требуют проверки · ВекторСервис'}
         ],
-        refinements:[{label:'Показать всю группу', action:'q1', active:true}],
+        refinements:[{label:'Показать всю группу', value:false},{label:'Показать только ВекторТорг', value:true}],
         recommendation:{
           title:'Ограничить отгрузки ООО «Меридиан» и пересмотреть отсрочку',
           text:'65% ДЗ ВекторТорга (≈215 млн ₽) сосредоточено у одного покупателя, а отсрочка увеличена до 90 дней. Это снизит риск дальнейшего роста ДЗ и кассового разрыва.',
@@ -637,7 +589,7 @@ function getAnswer(qid, refined){
         {t:'warn', x:'Сентябрь не загружен · ВекторАгро'},
         {t:'danger', x:'Данные требуют проверки · ВекторСервис (поступления 866 при выручке II 85)'}
       ],
-      refinements:[{label:'Показать только ВекторТорг', action:'q1'}],
+        refinements:[{label:'Показать всю группу', value:false},{label:'Показать только ВекторТорг', value:true}],
       recommendation:{
         title:'Ограничить отгрузки ООО «Меридиан» и пересмотреть отсрочку',
         text:'65% ДЗ ВекторТорга (≈215 млн ₽) сосредоточено у одного покупателя, а отсрочка увеличена до 90 дней. Это снизит риск дальнейшего роста ДЗ и кассового разрыва.',
@@ -684,7 +636,7 @@ function getAnswer(qid, refined){
           {t:'neutral', x:'Уточнение: без неполных данных'},
           {t:'warn', x:'Ограничение выборки: 4 из 6 компаний'}
         ],
-        refinements:[{label:'Вернуть все компании', action:'q3', active:true}],
+        refinements:[{label:'Вернуть все компании', value:false},{label:'Без учёта неполных данных', value:true}],
         recommendation:null,
         savedTitle:'Выручка II–III кв. (без неполных данных)'
       };
@@ -704,7 +656,7 @@ function getAnswer(qid, refined){
         {t:'danger', x:'Нет данных за III квартал · ВекторСервис'},
         {t:'neutral', x:'Сравнение неполное'}
       ],
-      refinements:[{label:'Без учёта неполных данных', action:'q3'}],
+        refinements:[{label:'Вернуть все компании', value:false},{label:'Без учёта неполных данных', value:true}],
       recommendation:null,
       savedTitle:'Выручка II–III кв.'
     };
@@ -793,9 +745,8 @@ function renderAnswer(){
 
   const badges = a.badges.map(b=>`<span class="badge ${b.t}">${b.x}</span>`).join('');
   const chips = a.refinements.map(r=>{
-    const active = (r.action==='q1'&&refined&&qid===1) || (r.action==='q3'&&refined&&qid===3);
-    const click = r.action==='stub' ? 'stubRefine()' : `refineFromAnswer(${qid},'${r.label}','${r.action}')`;
-    return `<button class="chip ${active?'active':''}" onclick="${click}">${r.label}</button>`;
+    if(r.action==='stub') return `<button class="chip" onclick="stubRefine()">${r.label}</button>`;
+    return `<button class="chip ${r.value===refined?'active':''}" onclick="applyRefine(${qid},${r.value})">${r.label}</button>`;
   }).join('');
   const sources = a.sources.map(s=>`<button class="chip" onclick="toggleSource()">${s}</button>`).join('');
 
@@ -1089,16 +1040,26 @@ function renderMsg(m){
     </div></div>`;
   }
   const a = getAnswer(m.qid, m.refined);
-  const chips = a.refinements.map(r=>{
-    const active = (r.action==='q1'&&m.refined&&m.qid===1) || (r.action==='q3'&&m.refined&&m.qid===3);
-    const click = r.action==='stub' ? 'stubRefine()' : `refineFromPanel(${m.qid},'${r.label}','${r.action}',${m.refined})`;
-    return `<button class="chip ${active?'active':''}" onclick="${click}">${r.label}</button>`;
-  }).join('');
+  let variants = '';
+  if(a.refinements.some(r=>typeof r.value==='boolean')){
+    variants = a.refinements.map(r=>{
+      const v = getAnswer(m.qid, r.value);
+      const active = r.value === m.refined;
+      return `<div class="chat-variant ${active?'active':''}">
+        <div>${v.short}</div>
+        <div class="chips"><button class="chip ${active?'active':''}" onclick="applyRefine(${m.qid},${r.value})">${r.label}</button></div>
+      </div>`;
+    }).join('');
+  } else {
+    const stubChips = a.refinements.map(r=>`<button class="chip" onclick="stubRefine()">${r.label}</button>`).join('');
+    variants = `<div class="chat-variant">
+      <div>${a.short}</div>
+      <div class="chips">${stubChips}</div>
+    </div>`;
+  }
   return `<div class="msg sys"><div class="bubble">
     <div class="msg-title">${QTITLES[m.qid]}</div>
-    <div>${a.short}</div>
-    <div class="msg-actions"><button class="btn small ghost" onclick="openFullAnswer(${m.qid},${m.refined})">Открыть полностью</button></div>
-    <div class="chips">${chips}</div>
+    ${variants}
   </div></div>`;
 }
 function addChatUser(text){ currentSession().messages.push({role:'user', text}); }
@@ -1134,14 +1095,7 @@ function resetSession(){
 function openFullAnswer(qid, refined){
   state.qid = qid;
   state.refined[qid] = !!refined;
-  const s = currentSession();
-  let viewKey = null;
-  if(s.kind==='saved'){
-    const key = s.key.replace('saved:','');
-    const r = state.saved.find(x=>x.key===key);
-    if(r && r.qid===qid && !!r.refined===!!refined) viewKey = key;
-  }
-  state.reportViewKey = viewKey;
+  state.reportViewKey = viewKeyFor(qid, !!refined);
   renderAnswer();
   showView('answer');
   refreshAssistant();
@@ -1168,22 +1122,25 @@ function askAssistant(){
     renderAssistant();
   }
 }
-function refineFromPanel(qid,label,action,baseRefined){
-  if(action==='stub'){ stubRefine(); return; }
-  const newRef = !baseRefined;
-  state.refined[qid] = newRef;
-  addChatUser(label);
-  addChatAnswer(qid, newRef);
-  renderAssistant();
-  openFullAnswer(qid, newRef);
+function viewKeyFor(qid, refined){
+  const s = currentSession();
+  if(s.kind==='saved'){
+    const key = s.key.replace('saved:','');
+    const r = state.saved.find(x=>x.key===key);
+    if(r && r.qid===qid && !!r.refined===!!refined) return key;
+  }
+  return null;
 }
-function refineFromAnswer(qid,label,action){
-  if(action==='stub'){ stubRefine(); return; }
-  state.refined[qid] = !state.refined[qid];
-  addChatUser(label);
-  addChatAnswer(qid, state.refined[qid]);
-  renderAssistant();
+function applyRefine(qid, value){
+  state.refined[qid] = !!value;
+  const s = currentSession();
+  for(let i=s.messages.length-1;i>=0;i--){
+    if(s.messages[i].kind==='answer' && s.messages[i].qid===qid){ s.messages[i].refined = !!value; break; }
+  }
+  state.reportViewKey = viewKeyFor(qid, !!value);
   renderAnswer();
+  showView('answer');
+  refreshAssistant();
 }
 function assistantTypicalStub(){ toast('В демо-версии доступен только «Налоговый календарь»'); }
 
@@ -1194,12 +1151,7 @@ document.querySelectorAll('.tab').forEach(btn=>{
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+btn.dataset.tab));
   });
 });
-document.getElementById('questionInput').addEventListener('keydown', e=>{
-  if(e.key==='Enter') ask();
-});
-
 /* ---------- Инициализация ---------- */
-renderCards();
 renderSidebar();
 showLibrary();
 renderAssistant();
