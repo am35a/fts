@@ -30,7 +30,7 @@ button{font-family:inherit}
 .tab-panel.active{display:block}
 
 /* Приложение */
-.app{max-width:1440px;margin:24px auto;display:flex;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;height:730px}
+.app{position:relative;max-width:1440px;margin:24px auto;display:flex;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;height:730px}
 .sidebar{width:280px;flex-shrink:0;background:#fafbff;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:18px}
 .logo small{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
@@ -41,6 +41,28 @@ button{font-family:inherit}
 .side-item:disabled{color:#9ca3af;cursor:default;background:transparent}
 .side-empty{font-size:12px;color:#9ca3af;padding:4px 10px}
 .content{flex:1;min-width:0;padding:28px 32px;overflow-y:auto}
+.assistant-fab{position:absolute;right:24px;bottom:24px;width:56px;height:56px;border:none;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.35);z-index:20;transition:background .15s}
+.assistant-fab:hover{background:#4338ca}
+.assistant-fab:focus-visible{outline:3px solid #c7d2fe;outline-offset:2px}
+
+/* Ассистент */
+.assistant{position:absolute;top:0;right:0;width:420px;max-width:100%;height:100%;background:#fff;border-left:1px solid var(--line);box-shadow:none;transform:translateX(105%);transition:transform .22s ease,box-shadow .22s ease;z-index:30;display:flex;flex-direction:column;overflow-x:hidden}
+.assistant.open{transform:none;box-shadow:-24px 0 48px rgba(16,24,40,.14)}
+.as-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.as-head b{font-size:15px}
+.as-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.as-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:6px}
+.as-close:hover{background:#f3f4f6;color:var(--ink)}
+.as-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;display:flex;flex-direction:column;gap:12px}
+.as-compose{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.as-compose input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--ink)}
+.as-compose input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0e7ff}
+.quick-title{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.quick{display:flex;flex-direction:column;gap:8px}
+.quick button{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;font-size:12.5px;line-height:1.4;cursor:pointer;color:var(--ink)}
+.quick button span:last-child{flex:1;min-width:0}
+.quick button:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.quick .num{width:20px;height:20px;border-radius:50%;background:var(--accent-2);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .view{display:none}
 .view.active{display:block}
 
@@ -175,11 +197,6 @@ tbody tr:last-child td{border-bottom:none}
 <body>
 
 <header class="app-header">
-  <div class="brand">
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#4f46e5"/><path d="M8 9l6 11 6-11" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Вектор.Аналитик</span>
-    <span class="sub">прототип аналитической системы</span>
-  </div>
   <div class="meta">Селимов Артур · 04.12.2026 · 3 ч 40 мин</div>
 </header>
 
@@ -198,11 +215,11 @@ tbody tr:last-child td{border-bottom:none}
           <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#4f46e5"/><path d="M8 9l6 11 6-11" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>Вектор.Аналитик<small>аналитика группы</small></div>
         </div>
-        <button class="side-item active" id="navHome" onclick="goHome()">Аналитик</button>
+        <button class="side-item active" id="navHome" style="display:none" onclick="goHome()">Аналитик</button>
         <button class="side-item" id="navLib" onclick="showLibrary()">Библиотека отчётов</button>
         <div class="side-title">Типовые отчёты</div>
         <button class="side-item" disabled>Движение денежных средств</button>
-        <button class="side-item" disabled>Налоговый календарь</button>
+        <button class="side-item" id="navTax" onclick="openTaxReport()">Налоговый календарь</button>
         <div class="side-title">Мои отчёты</div>
         <div id="myReports"></div>
         <div class="side-empty" id="myReportsEmpty">Пока нет сохранённых отчётов</div>
@@ -225,6 +242,20 @@ tbody tr:last-child td{border-bottom:none}
         <div id="view-answer" class="view"></div>
         <div id="view-library" class="view"></div>
       </div>
+      <button class="assistant-fab" type="button" title="Открыть ассистента" aria-label="Открыть ассистента" aria-controls="assistant" aria-expanded="false" onclick="toggleAssistant()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3.6A2.5 2.5 0 0 1 4 13.5v-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <aside class="assistant" id="assistant" aria-hidden="true" aria-label="Ассистент">
+        <div class="as-head">
+          <div><b>Ассистент</b><div class="as-sub">Вопросы о финансах группы</div></div>
+          <button class="as-close" type="button" onclick="closeAssistant()" aria-label="Закрыть ассистента">×</button>
+        </div>
+        <div class="as-body" id="assistantBody"></div>
+        <div class="as-compose">
+          <input id="assistantInput" type="text" placeholder="Спросите о финансах группы" aria-label="Вопрос ассистенту" onkeydown="if(event.key==='Enter')askAssistant()">
+          <button class="btn small" type="button" onclick="askAssistant()">Спросить</button>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -352,6 +383,7 @@ function showView(v){
   });
   document.getElementById('navHome').classList.toggle('active', v==='home'||v==='answer');
   document.getElementById('navLib').classList.toggle('active', v==='library');
+  document.getElementById('navTax').classList.remove('active');
   document.querySelector('.content').scrollTop = 0;
 }
 function goHome(){ state.qid=null; showView('home'); }
@@ -778,13 +810,12 @@ function showLibrary(){
     : '<div class="empty">Сохранённых отчётов пока нет. Откройте ответ и нажмите «Сохранить как отчёт».</div>';
 
   document.getElementById('view-library').innerHTML = `
-    <button class="back" onclick="goHome()">← К вопросам</button>
     <div class="hero"><h1>Библиотека отчётов</h1><p>Типовые отчёты группы и отчёты, сохранённые пользователем.</p></div>
     <div class="section">
       <h3>Типовые отчёты</h3>
       <div class="lib-grid">
         <div class="report-card stub"><div><div class="rc-title">Движение денежных средств</div><div class="rc-sub">Типовой отчёт · недоступен в демо</div></div><button class="btn small ghost" disabled>Недоступен</button></div>
-        <div class="report-card stub"><div><div class="rc-title">Налоговый календарь</div><div class="rc-sub">Типовой отчёт · недоступен в демо</div></div><button class="btn small ghost" disabled>Недоступен</button></div>
+        <div class="report-card"><div><div class="rc-title">Налоговый календарь</div><div class="rc-sub">Типовой отчёт · III квартал 2026</div></div><button class="btn small" onclick="openTaxReport()">Открыть</button></div>
       </div>
     </div>
     <div class="section">
@@ -793,6 +824,124 @@ function showLibrary(){
     </div>
   `;
   showView('library');
+}
+
+/* ---------- Типовой отчёт: Налоговый календарь ---------- */
+function taxReportHTML(){
+  let totalTax = 0, totalPaid = 0, totalPen = 0;
+  const rows = DATA.map(c=>{
+    const gap = c.tax3 - c.paid3;
+    const star = c.partial ? '<sup>*</sup>' : '';
+    const status = c.partial
+      ? '<span class="badge warn">Неполный период</span>'
+      : (gap>0 ? `<span class="badge danger">Разрыв ${money(gap)}</span>` : '<span class="badge ok">Уплачено в срок</span>');
+    totalTax += c.tax3;
+    totalPaid += c.paid3;
+    if(c.pen3!==null) totalPen += c.pen3;
+    return `<tr>
+      <td>${c.name}${star}</td>
+      <td>${fmt(c.tax3)}${star}</td>
+      <td>${fmt(c.paid3)}${star}</td>
+      <td>${fmt(gap)}</td>
+      <td>${c.pen3===null?'<span class="cell-null">—</span>':fmt(c.pen3)+star}</td>
+      <td>${status}</td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <button class="back" onclick="showLibrary()">← К библиотеке</button>
+    <div class="answer-head">
+      <h2>Налоговый календарь</h2>
+      <span class="badge neutral">Типовой отчёт · III кв. 2026</span>
+    </div>
+    <div class="answer-box">
+      <div class="answer-label">Краткий вывод</div>
+      К уплате 282 млн ₽, уплачено в срок 233 млн ₽; разрыв 49 млн ₽ — ВекторТорг (−33) и ВекторСтрой (−16). Пени 1,9 млн ₽ заплатил только ВекторТорг. Платёж ВекторПрома 38 млн ₽ — плановое погашение отсрочки 2025 года, не причина разрыва.
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">К уплате, III кв.</div><div class="value">282 млн ₽</div><div class="sub">все компании</div></div>
+      <div class="kpi"><div class="label">Уплачено в срок</div><div class="value">233 млн ₽</div><div class="sub">из 282 млн ₽</div></div>
+      <div class="kpi warn"><div class="label">Разрыв</div><div class="value">49 млн ₽</div><div class="sub">Торг −33, Строй −16</div></div>
+      <div class="kpi warn"><div class="label">Пени</div><div class="value">1,9 млн ₽</div><div class="sub">только ВекторТорг</div></div>
+    </div>
+    <div class="section">
+      <h3>Наглядное представление</h3>
+      ${chartQ1(false)}
+    </div>
+    <div class="section">
+      <h3>Налоги III квартала по компаниям</h3>
+      <div class="source-table open">
+        <table><thead><tr><th>Компания</th><th>Налоги III кв.</th><th>Уплачено в срок</th><th>Разрыв</th><th>Пени</th><th>Статус</th></tr></thead>
+          <tbody>${rows}
+            <tr><td><b>Итого</b></td><td><b>${fmt(totalTax)}</b></td><td><b>${fmt(totalPaid)}</b></td><td><b>${fmt(totalTax-totalPaid)}</b></td><td><b>${fmt(totalPen)}</b></td><td></td></tr>
+          </tbody></table>
+        <p class="table-note">* ВекторАгро: сентябрь не загружен, III квартал — июль–август. «—» — нет данных (не ноль).</p>
+      </div>
+    </div>
+    <div class="section">
+      <h3>На чём основан вывод</h3>
+      <div class="source-chips"><button class="chip" onclick="toggleSource()">Набор данных: налоги к уплате · III кв. 2026 · все 6 компаний</button></div>
+      ${sourceTable()}
+    </div>
+    <div class="section">
+      <h3>Качество данных</h3>
+      <div class="badges">
+        <span class="badge warn">Данные обновлены 12 дней назад · ВекторЛогистик</span>
+        <span class="badge warn">Сентябрь не загружен · ВекторАгро</span>
+        <span class="badge danger">Данные требуют проверки · ВекторСервис</span>
+      </div>
+    </div>
+  `;
+}
+function openTaxReport(){
+  document.getElementById('view-answer').innerHTML = taxReportHTML();
+  showView('answer');
+  document.getElementById('navTax').classList.add('active');
+}
+
+/* ---------- Ассистент ---------- */
+function renderAssistant(){
+  const body = document.getElementById('assistantBody');
+  body.innerHTML = `<div>
+    <div class="quick-title">Быстрый старт</div>
+    <div class="quick">${CARDS.map(c=>`<button type="button" onclick="handleAssistantQuestion(${c.n})"><span class="num">${c.n}</span><span>${c.text}</span></button>`).join('')}</div>
+  </div>`;
+}
+function openAssistant(){
+  const a = document.getElementById('assistant');
+  a.classList.add('open');
+  a.setAttribute('aria-hidden','false');
+  document.querySelector('.assistant-fab').setAttribute('aria-expanded','true');
+  renderAssistant();
+  document.getElementById('assistantInput').focus({preventScroll:true});
+}
+function closeAssistant(){
+  const a = document.getElementById('assistant');
+  a.classList.remove('open');
+  a.setAttribute('aria-hidden','true');
+  document.querySelector('.assistant-fab').setAttribute('aria-expanded','false');
+}
+function toggleAssistant(){
+  const a = document.getElementById('assistant');
+  a.classList.contains('open') ? closeAssistant() : openAssistant();
+}
+function handleAssistantQuestion(qid){
+  closeAssistant();
+  openQuestion(qid);
+}
+function askAssistant(){
+  const inp = document.getElementById('assistantInput');
+  const q = (inp.value||'').trim();
+  if(!q) return;
+  const s = q.toLowerCase();
+  let qid = null;
+  if(s.includes('налог') && (s.includes('срок')||s.includes('хватило')||s.includes('средств'))) qid=1;
+  else if(s.includes('нагрузк')) qid=2;
+  else if(s.includes('выручк')) qid=3;
+  else if(s.includes('пен')) qid=4;
+  else if(s.includes('контрагент')||s.includes('завис')) qid=5;
+  if(qid){ inp.value=''; handleAssistantQuestion(qid); }
+  else { toast('В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них.'); }
 }
 
 /* ---------- Вкладки ---------- */
@@ -809,6 +958,9 @@ document.getElementById('questionInput').addEventListener('keydown', e=>{
 /* ---------- Инициализация ---------- */
 renderCards();
 renderSidebar();
+showLibrary();
+renderAssistant();
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAssistant(); });
 </script>
 </body>
 </html>
