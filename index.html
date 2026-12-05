@@ -116,6 +116,7 @@ button{font-family:inherit}
 .back{background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;padding:0;margin-bottom:12px;font-weight:600}
 .answer-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .answer-head h2{font-size:20px;margin:0;line-height:1.35}
+.unsaved-alert{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;margin:0 0 14px}
 .answer-box{border-left:4px solid var(--accent);background:var(--accent-2);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.55}
 .answer-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700;margin-bottom:6px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
@@ -805,6 +806,7 @@ function renderAnswer(){
       <h2>${QTITLES[qid]}</h2>
       ${refined?'<span class="badge neutral">Уточнённый ответ</span>':''}
     </div>
+    ${savedNow ? '' : '<div class="unsaved-alert">Отчёт не сохранён. Нажмите «Сохранить как отчёт», чтобы добавить его в «Мои отчёты».</div>'}
     <div class="answer-box">
       <div class="answer-label">Краткий ответ</div>
       ${a.short}
@@ -1133,7 +1135,13 @@ function openFullAnswer(qid, refined){
   state.qid = qid;
   state.refined[qid] = !!refined;
   const s = currentSession();
-  state.reportViewKey = s.kind==='saved' ? s.key.replace('saved:','') : null;
+  let viewKey = null;
+  if(s.kind==='saved'){
+    const key = s.key.replace('saved:','');
+    const r = state.saved.find(x=>x.key===key);
+    if(r && r.qid===qid && !!r.refined===!!refined) viewKey = key;
+  }
+  state.reportViewKey = viewKey;
   renderAnswer();
   showView('answer');
   refreshAssistant();
