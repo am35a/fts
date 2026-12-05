@@ -18,7 +18,7 @@ button{font-family:inherit}
 /* Шапка файла */
 .app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.brand .sub{font-weight:500;color:var(--muted);font-size:12px;border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
+.brand .sub{font-weight:500;color:var(--muted);font-size:12px}
 .meta{font-size:12px;color:var(--muted);white-space:nowrap}
 
 /* Вкладки */
@@ -50,8 +50,12 @@ button{font-family:inherit}
 .assistant.open{transform:none;box-shadow:-24px 0 48px rgba(16,24,40,.14)}
 .as-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
 .as-head b{font-size:15px}
-.as-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.as-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:6px}
+.as-sub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-head-main{min-width:0;flex:1}
+.as-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.as-reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;white-space:nowrap}
+.as-reset:hover{background:#f3f4f6;color:var(--ink)}
+.as-close{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0px 6px 4px 6px;border-radius:6px}
 .as-close:hover{background:#f3f4f6;color:var(--ink)}
 .as-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;display:flex;flex-direction:column;gap:12px}
 .as-compose{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
@@ -63,12 +67,31 @@ button{font-family:inherit}
 .quick button span:last-child{flex:1;min-width:0}
 .quick button:hover{border-color:var(--accent);box-shadow:var(--shadow)}
 .quick .num{width:20px;height:20px;border-radius:50%;background:var(--accent-2);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.msg{display:flex}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:var(--accent);color:#fff;border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13px;line-height:1.45;max-width:88%}
+.msg.sys .bubble{background:#f8fafc;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:12px 13px;font-size:13px;line-height:1.5;color:var(--text);max-width:100%;min-width:0;overflow-wrap:anywhere}
+.msg-title{font-weight:700;font-size:13px;color:var(--ink);margin-bottom:5px}
+.msg-actions{margin-top:9px}
+.msg .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.msg .chip{font-size:12px;padding:5px 9px}
+.modal-backdrop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(16,24,40,.35);z-index:40}
+.modal-backdrop.open{display:flex}
+.modal{width:460px;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 24px 48px rgba(16,24,40,.2);display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal-body{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.field-label{font-size:12px;font-weight:600;color:var(--muted);margin-top:8px}
+.field-input{padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--ink);font-family:inherit}
+.field-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0e7ff}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .view{display:none}
 .view.active{display:block}
 
 /* Главная */
 .hero h1{font-size:26px;margin:0 0 6px}
 .hero p{color:var(--muted);font-size:14px;margin:0}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.hero-row h1{margin:0}
 .ask{display:flex;gap:10px;margin:20px 0 4px}
 .ask input{flex:1;padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;color:var(--ink)}
 .ask input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0e7ff}
@@ -197,6 +220,7 @@ tbody tr:last-child td{border-bottom:none}
 <body>
 
 <header class="app-header">
+  <div class="brand"><span class="sub">прототип аналитической системы</span></div>
   <div class="meta">Селимов Артур · 04.12.2026 · 3 ч 40 мин</div>
 </header>
 
@@ -247,8 +271,11 @@ tbody tr:last-child td{border-bottom:none}
       </button>
       <aside class="assistant" id="assistant" aria-hidden="true" aria-label="Ассистент">
         <div class="as-head">
-          <div><b>Ассистент</b><div class="as-sub">Вопросы о финансах группы</div></div>
-          <button class="as-close" type="button" onclick="closeAssistant()" aria-label="Закрыть ассистента">×</button>
+          <div class="as-head-main"><b>Ассистент</b><div class="as-sub" id="assistantSub">Вопросы о финансах группы</div></div>
+          <div class="as-head-actions">
+            <button class="as-reset" type="button" onclick="resetSession()" title="Очистить историю текущей сессии">сброс сессии</button>
+            <button class="as-close" type="button" onclick="closeAssistant()" aria-label="Закрыть ассистента">×</button>
+          </div>
         </div>
         <div class="as-body" id="assistantBody"></div>
         <div class="as-compose">
@@ -256,6 +283,31 @@ tbody tr:last-child td{border-bottom:none}
           <button class="btn small" type="button" onclick="askAssistant()">Спросить</button>
         </div>
       </aside>
+      <div class="modal-backdrop" id="createReportModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="createReportTitle">
+          <div class="modal-head">
+            <b id="createReportTitle">Новый отчёт</b>
+            <button class="as-close" type="button" onclick="closeCreateReport()" aria-label="Закрыть">×</button>
+          </div>
+          <div class="modal-body">
+            <label class="field-label" for="crName">Название отчёта</label>
+            <input id="crName" class="field-input" type="text" placeholder="Например: Кассовый разрыв III квартал">
+            <label class="field-label" for="crQuestion">На основе вопроса</label>
+            <select id="crQuestion" class="field-input">
+              <option value="1">1. Почему не хватило средств на налоги?</option>
+              <option value="2">2. Кто больше нарастил налоговую нагрузку?</option>
+              <option value="3">3. Сравнить выручку II и III кварталов</option>
+              <option value="4">4. Пени за III квартал</option>
+              <option value="5">5. Зависимость от контрагентов</option>
+            </select>
+            <div class="hint-msg" id="crHint"></div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn ghost" type="button" onclick="closeCreateReport()">Отмена</button>
+            <button class="btn" type="button" onclick="createReport()">Создать</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -383,7 +435,7 @@ const ASSISTANT_SETS = {
   }
 };
 
-const state = {qid:null, refined:{}, saved:[], rec:{}, assistantCtx:'default'};
+const state = {qid:null, refined:{}, saved:[], rec:{}, sessions:{}, activeSessionKey:null, reportViewKey:null, customSeq:0};
 
 /* ---------- Форматирование ---------- */
 function fmt(v){ if(v===null||v===undefined) return '—'; return String(v).replace('.', ','); }
@@ -408,11 +460,12 @@ function showView(v){
   document.getElementById('navTax').classList.remove('active');
   document.querySelector('.content').scrollTop = 0;
 }
-function goHome(){ state.qid=null; state.assistantCtx='default'; showView('home'); refreshAssistant(); }
+function goHome(){ state.qid=null; state.reportViewKey=null; switchSession('home',{title:'Вопросы финансового директора',kind:'default'}); showView('home'); refreshAssistant(); }
 function openQuestion(qid){
   state.qid = qid;
   state.refined[qid] = false;
-  state.assistantCtx='default';
+  state.reportViewKey = null;
+  switchSession('question:'+qid,{title:QTITLES[qid],kind:'answer'});
   renderAnswer();
   showView('answer');
   refreshAssistant();
@@ -433,13 +486,7 @@ function ask(){
   const q = document.getElementById('questionInput').value.trim();
   const hint = document.getElementById('askHint');
   if(!q){ hint.textContent='Введите вопрос или выберите карточку-подсказку.'; hint.style.display='block'; return; }
-  const s = q.toLowerCase();
-  let qid = null;
-  if(s.includes('налог') && (s.includes('срок')||s.includes('хватило')||s.includes('средств'))) qid=1;
-  else if(s.includes('нагрузк')) qid=2;
-  else if(s.includes('выручк')) qid=3;
-  else if(s.includes('пен')) qid=4;
-  else if(s.includes('контрагент')||s.includes('завис')) qid=5;
+  const qid = matchQuestion(q);
   if(qid){ hint.style.display='none'; openQuestion(qid); }
   else{
     hint.textContent='В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них.';
@@ -710,7 +757,10 @@ function getAnswer(qid, refined){
 
 /* ---------- Рендер ответа ---------- */
 function reportKey(qid){ return qid + ':' + (state.refined[qid] ? 'r' : ''); }
-function isSaved(){ return state.saved.some(s=>s.key===reportKey(state.qid)); }
+function isSaved(){
+  if(state.reportViewKey) return state.saved.some(s=>s.key===state.reportViewKey);
+  return state.saved.some(s=>s.key===reportKey(state.qid));
+}
 
 function renderRecommendation(qid, rec){
   const st = state.rec[qid];
@@ -743,13 +793,16 @@ function renderAnswer(){
   const badges = a.badges.map(b=>`<span class="badge ${b.t}">${b.x}</span>`).join('');
   const chips = a.refinements.map(r=>{
     const active = (r.action==='q1'&&refined&&qid===1) || (r.action==='q3'&&refined&&qid===3);
-    const click = r.action==='stub' ? 'stubRefine()' : `toggleRefine(${qid})`;
+    const click = r.action==='stub' ? 'stubRefine()' : `refineFromAnswer(${qid},'${r.label}','${r.action}')`;
     return `<button class="chip ${active?'active':''}" onclick="${click}">${r.label}</button>`;
   }).join('');
   const sources = a.sources.map(s=>`<button class="chip" onclick="toggleSource()">${s}</button>`).join('');
 
+  const back = state.reportViewKey
+    ? '<button class="back" onclick="showLibrary()">← К библиотеке</button>'
+    : '<button class="back" onclick="goHome()">← К вопросам</button>';
   view.innerHTML = `
-    <button class="back" onclick="goHome()">← К вопросам</button>
+    ${back}
     <div class="answer-head">
       <h2>${QTITLES[qid]}</h2>
       ${refined?'<span class="badge neutral">Уточнённый ответ</span>':''}
@@ -791,7 +844,6 @@ function renderAnswer(){
 }
 
 /* ---------- Действия ---------- */
-function toggleRefine(qid){ state.refined[qid] = !state.refined[qid]; renderAnswer(); }
 function stubRefine(){ toast('В демо-версии доступны уточнения для вопросов 1 и 3'); }
 function setRec(qid, v){ state.rec[qid] = v; renderAnswer(); }
 
@@ -802,6 +854,7 @@ function saveReport(){
   if(state.saved.some(s=>s.key===key)){ toast('Этот отчёт уже сохранён'); return; }
   const a = getAnswer(qid, !!state.refined[qid]);
   state.saved.push({key, qid, refined:!!state.refined[qid], title:a.savedTitle});
+  state.reportViewKey = key;
   renderSidebar();
   renderAnswer();
   toast('Отчёт сохранён');
@@ -811,7 +864,8 @@ function openReport(key){
   if(!r) return;
   state.qid = r.qid;
   state.refined[r.qid] = r.refined;
-  state.assistantCtx='default';
+  state.reportViewKey = key;
+  switchSession('saved:'+key,{title:r.title,kind:'saved'});
   renderAnswer();
   showView('answer');
   refreshAssistant();
@@ -828,16 +882,19 @@ function renderSidebar(){
 
 /* ---------- Библиотека ---------- */
 function showLibrary(){
-  state.assistantCtx='library';
+  switchSession('library',{title:'Библиотека отчётов',kind:'library'});
   const saved = state.saved.length
     ? state.saved.map(s=>`<div class="report-card">
-        <div><div class="rc-title">${s.title}</div><div class="rc-sub">Сохранённый отчёт · вопрос ${s.qid}</div></div>
+        <div><div class="rc-title">${s.title}</div><div class="rc-sub">${s.custom?'Пользовательский отчёт':'Сохранённый отчёт'} · вопрос ${s.qid}</div></div>
         <button class="btn small" onclick="openReport('${s.key}')">Открыть</button>
       </div>`).join('')
     : '<div class="empty">Сохранённых отчётов пока нет. Откройте ответ и нажмите «Сохранить как отчёт».</div>';
 
   document.getElementById('view-library').innerHTML = `
-    <div class="hero"><h1>Библиотека отчётов</h1><p>Типовые отчёты группы и отчёты, сохранённые пользователем.</p></div>
+    <div class="hero">
+      <div class="hero-row"><h1>Библиотека отчётов</h1><button class="btn small" type="button" onclick="openCreateReport()">Создать отчёт</button></div>
+      <p>Типовые отчёты группы и отчёты, сохранённые пользователем.</p>
+    </div>
     <div class="section">
       <h3>Типовые отчёты</h3>
       <div class="lib-grid">
@@ -852,6 +909,37 @@ function showLibrary(){
   `;
   showView('library');
   refreshAssistant();
+}
+function openCreateReport(){
+  document.getElementById('crName').value = '';
+  document.getElementById('crQuestion').value = '1';
+  const hint = document.getElementById('crHint');
+  hint.style.display = 'none';
+  const m = document.getElementById('createReportModal');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden','false');
+  setTimeout(()=>document.getElementById('crName').focus({preventScroll:true}),0);
+}
+function closeCreateReport(){
+  const m = document.getElementById('createReportModal');
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden','true');
+}
+function createReport(){
+  const name = document.getElementById('crName').value.trim();
+  const hint = document.getElementById('crHint');
+  if(!name){
+    hint.textContent = 'Введите название отчёта.';
+    hint.style.display = 'block';
+    return;
+  }
+  const qid = Number(document.getElementById('crQuestion').value);
+  const key = 'custom:'+(++state.customSeq);
+  state.saved.push({key, qid, refined:false, title:name, custom:true});
+  renderSidebar();
+  closeCreateReport();
+  openReport(key);
+  toast('Отчёт создан');
 }
 
 /* ---------- Типовой отчёт: Налоговый календарь ---------- */
@@ -922,7 +1010,8 @@ function taxReportHTML(){
   `;
 }
 function openTaxReport(){
-  state.assistantCtx='tax';
+  state.reportViewKey = null;
+  switchSession('typical:tax',{title:'Налоговый календарь',kind:'typical',set:'tax'});
   document.getElementById('view-answer').innerHTML = taxReportHTML();
   showView('answer');
   document.getElementById('navTax').classList.add('active');
@@ -930,23 +1019,97 @@ function openTaxReport(){
 }
 
 /* ---------- Ассистент ---------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function matchQuestion(text){
+  const s = text.toLowerCase();
+  if(s.includes('налог') && (s.includes('срок')||s.includes('хватило')||s.includes('средств'))) return 1;
+  if(s.includes('нагрузк')) return 2;
+  if(s.includes('выручк')) return 3;
+  if(s.includes('пен')) return 4;
+  if(s.includes('контрагент')||s.includes('завис')) return 5;
+  return null;
+}
+function getSession(key, meta){
+  if(!state.sessions[key]){
+    state.sessions[key] = {key, title:(meta&&meta.title)||'Ассистент', kind:(meta&&meta.kind)||'default', set:(meta&&meta.set)||null, messages:[], introShown:false};
+  } else if(meta){
+    if(meta.title) state.sessions[key].title = meta.title;
+    if(meta.kind) state.sessions[key].kind = meta.kind;
+    if(meta.set) state.sessions[key].set = meta.set;
+  }
+  return state.sessions[key];
+}
+function currentSession(){
+  if(!state.activeSessionKey) switchSession('library',{title:'Библиотека отчётов',kind:'library'});
+  return state.sessions[state.activeSessionKey];
+}
+function switchSession(key, meta){
+  state.activeSessionKey = key;
+  const s = getSession(key, meta);
+  ensureIntro();
+  return s;
+}
+function ensureIntro(){
+  const s = state.sessions[state.activeSessionKey];
+  if(!s || s.introShown) return;
+  if(s.kind!=='typical' && s.kind!=='saved') return;
+  s.introShown = true;
+  s.messages.push({role:'sys', kind:'intro', text:'Что узнать об этом отчёте?', chips:[1,2,3,4,5]});
+}
 function refreshAssistant(){
   if(document.getElementById('assistant').classList.contains('open')) renderAssistant();
 }
 function renderAssistant(){
+  const s = currentSession();
+  const sub = document.getElementById('assistantSub');
+  if(sub) sub.textContent = s.title + (s.kind==='library' ? '' : ' · отдельная сессия');
   const body = document.getElementById('assistantBody');
-  const set = ASSISTANT_SETS[state.assistantCtx] || ASSISTANT_SETS.default;
-  body.innerHTML = `<div>
-    <div class="quick-title">${set.title}</div>
-    <div class="quick">${set.items.map(it=>`<button type="button" onclick="${it.onclick}"><span class="num">${it.num}</span><span>${it.text}</span></button>`).join('')}</div>
-  </div>`;
+  if(!s.messages.length){
+    const set = s.kind==='library' ? ASSISTANT_SETS.library : (s.set==='tax' ? ASSISTANT_SETS.tax : ASSISTANT_SETS.default);
+    body.innerHTML = `<div>
+      <div class="quick-title">${set.title}</div>
+      <div class="quick">${set.items.map(it=>`<button type="button" onclick="${it.onclick}"><span class="num">${it.num}</span><span>${it.text}</span></button>`).join('')}</div>
+    </div>`;
+    return;
+  }
+  body.innerHTML = s.messages.map(renderMsg).join('');
+  body.scrollTop = body.scrollHeight;
 }
-function assistantTypicalStub(){ toast('В демо-версии доступен только «Налоговый календарь»'); }
+function renderMsg(m){
+  if(m.role==='user'){
+    return `<div class="msg user"><div class="bubble">${esc(m.text)}</div></div>`;
+  }
+  if(m.kind==='hint'){
+    return `<div class="msg sys"><div class="bubble">${m.text}</div></div>`;
+  }
+  if(m.kind==='intro'){
+    return `<div class="msg sys"><div class="bubble">
+      <div>${m.text}</div>
+      <div class="chips">${m.chips.map(qid=>`<button class="chip" onclick="handleAssistantQuestion(${qid})">${QSHORT[qid]}</button>`).join('')}</div>
+    </div></div>`;
+  }
+  const a = getAnswer(m.qid, m.refined);
+  const chips = a.refinements.map(r=>{
+    const active = (r.action==='q1'&&m.refined&&m.qid===1) || (r.action==='q3'&&m.refined&&m.qid===3);
+    const click = r.action==='stub' ? 'stubRefine()' : `refineFromPanel(${m.qid},'${r.label}','${r.action}',${m.refined})`;
+    return `<button class="chip ${active?'active':''}" onclick="${click}">${r.label}</button>`;
+  }).join('');
+  return `<div class="msg sys"><div class="bubble">
+    <div class="msg-title">${QTITLES[m.qid]}</div>
+    <div>${a.short}</div>
+    <div class="msg-actions"><button class="btn small ghost" onclick="openFullAnswer(${m.qid},${m.refined})">Открыть полностью</button></div>
+    <div class="chips">${chips}</div>
+  </div></div>`;
+}
+function addChatUser(text){ currentSession().messages.push({role:'user', text}); }
+function addChatAnswer(qid, refined){ currentSession().messages.push({role:'sys', kind:'answer', qid, refined:!!refined}); }
+function addChatHint(){ currentSession().messages.push({role:'sys', kind:'hint', text:'В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них.'}); }
 function openAssistant(){
   const a = document.getElementById('assistant');
   a.classList.add('open');
   a.setAttribute('aria-hidden','false');
   document.querySelector('.assistant-fab').setAttribute('aria-expanded','true');
+  ensureIntro();
   renderAssistant();
   document.getElementById('assistantInput').focus({preventScroll:true});
 }
@@ -960,24 +1123,63 @@ function toggleAssistant(){
   const a = document.getElementById('assistant');
   a.classList.contains('open') ? closeAssistant() : openAssistant();
 }
+function resetSession(){
+  const s = currentSession();
+  s.messages = [];
+  s.introShown = false;
+  ensureIntro();
+  renderAssistant();
+  toast('Сессия очищена');
+}
+function openFullAnswer(qid, refined){
+  state.qid = qid;
+  state.refined[qid] = !!refined;
+  const s = currentSession();
+  state.reportViewKey = s.kind==='saved' ? s.key.replace('saved:','') : null;
+  renderAnswer();
+  showView('answer');
+  refreshAssistant();
+}
 function handleAssistantQuestion(qid){
-  closeAssistant();
-  openQuestion(qid);
+  addChatUser(QTITLES[qid]);
+  addChatAnswer(qid, false);
+  renderAssistant();
+  openFullAnswer(qid, false);
 }
 function askAssistant(){
   const inp = document.getElementById('assistantInput');
   const q = (inp.value||'').trim();
   if(!q) return;
-  const s = q.toLowerCase();
-  let qid = null;
-  if(s.includes('налог') && (s.includes('срок')||s.includes('хватило')||s.includes('средств'))) qid=1;
-  else if(s.includes('нагрузк')) qid=2;
-  else if(s.includes('выручк')) qid=3;
-  else if(s.includes('пен')) qid=4;
-  else if(s.includes('контрагент')||s.includes('завис')) qid=5;
-  if(qid){ inp.value=''; handleAssistantQuestion(qid); }
-  else { toast('В демо-версии система обучена на пяти вопросах финансового директора — выберите один из них.'); }
+  inp.value = '';
+  addChatUser(q);
+  const qid = matchQuestion(q);
+  if(qid){
+    addChatAnswer(qid, false);
+    renderAssistant();
+    openFullAnswer(qid, false);
+  } else {
+    addChatHint();
+    renderAssistant();
+  }
 }
+function refineFromPanel(qid,label,action,baseRefined){
+  if(action==='stub'){ stubRefine(); return; }
+  const newRef = !baseRefined;
+  state.refined[qid] = newRef;
+  addChatUser(label);
+  addChatAnswer(qid, newRef);
+  renderAssistant();
+  openFullAnswer(qid, newRef);
+}
+function refineFromAnswer(qid,label,action){
+  if(action==='stub'){ stubRefine(); return; }
+  state.refined[qid] = !state.refined[qid];
+  addChatUser(label);
+  addChatAnswer(qid, state.refined[qid]);
+  renderAssistant();
+  renderAnswer();
+}
+function assistantTypicalStub(){ toast('В демо-версии доступен только «Налоговый календарь»'); }
 
 /* ---------- Вкладки ---------- */
 document.querySelectorAll('.tab').forEach(btn=>{
@@ -995,7 +1197,7 @@ renderCards();
 renderSidebar();
 showLibrary();
 renderAssistant();
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAssistant(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeAssistant(); closeCreateReport(); } });
 </script>
 </body>
 </html>
