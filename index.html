@@ -798,9 +798,7 @@ function renderAnswer(){
   }).join('');
   const sources = a.sources.map(s=>`<button class="chip" onclick="toggleSource()">${s}</button>`).join('');
 
-  const back = state.reportViewKey
-    ? '<button class="back" onclick="showLibrary()">← К библиотеке</button>'
-    : '<button class="back" onclick="goHome()">← К вопросам</button>';
+  const back = '<button class="back" onclick="showLibrary()">← К библиотеке</button>';
   view.innerHTML = `
     ${back}
     <div class="answer-head">
