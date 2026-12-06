@@ -186,13 +186,23 @@ tbody tr:last-child td{border-bottom:none}
 .muted{color:var(--muted);font-size:13px}
 
 /* Библиотека */
+.lib-toolbar{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lib-search{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px}
+.lib-search svg{flex-shrink:0;color:var(--muted)}
+.lib-search input{border:none;outline:none;background:transparent;font-size:13px;color:var(--ink);width:100%;padding:0}
+.lib-search input::placeholder{color:#9ca3af}
+.lib-sort{height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 34px 0 12px;font-size:13px;color:var(--ink);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:default}
+.lib-view{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.view-btn{width:36px;height:36px;border:none;background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:default;padding:0}
+.view-btn + .view-btn{border-left:1px solid var(--line)}
+.view-btn.active{background:var(--accent-2);color:var(--accent)}
 .lib-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .report-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .report-card.stub{opacity:.6}
 .report-card .rc-title{font-weight:600;font-size:14px}
 .report-card .rc-sub{font-size:12px;color:var(--muted);margin-top:3px}
 .report-card button{flex-shrink:0}
-.empty{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center}
+.empty{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;grid-column:1 / -1;margin:auto}
 
 /* Описательные вкладки */
 .spec{max-width:980px;margin:24px auto 48px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:32px 40px}
@@ -838,7 +848,7 @@ function showLibrary(){
   switchSession('library',{title:'Библиотека отчётов',kind:'library'});
   const saved = state.saved.length
     ? state.saved.map(s=>`<div class="report-card">
-        <div><div class="rc-title">${s.title}</div><div class="rc-sub">${s.custom?'Пользовательский отчёт':'Сохранённый отчёт'} · вопрос ${s.qid}</div></div>
+        <div><div class="rc-title">${s.title}</div><div class="rc-sub">${s.custom?'Пользовательский отчёт':'Сохранённый отчёт'} · вопрос ${s.qid} · 05.12.2026</div></div>
         <button class="btn small" onclick="openReport('${s.key}')">Открыть</button>
       </div>`).join('')
     : '<div class="empty">Сохранённых отчётов пока нет. Откройте ответ и нажмите «Сохранить как отчёт».</div>';
@@ -857,6 +867,25 @@ function showLibrary(){
     </div>
     <div class="section">
       <h3>Мои отчёты</h3>
+      <div class="lib-toolbar">
+        <label class="lib-search" aria-label="Поиск по отчётам">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Поиск по отчётам…">
+        </label>
+        <select class="lib-sort" aria-label="Сортировка">
+          <option>Сначала новые</option>
+          <option>Сначала старые</option>
+          <option>По названию</option>
+        </select>
+        <div class="lib-view" aria-label="Вид списка">
+          <button class="view-btn active" type="button" aria-pressed="true" aria-label="Сетка" title="Сетка">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.2"/><rect x="9" y="1" width="6" height="6" rx="1.2"/><rect x="1" y="9" width="6" height="6" rx="1.2"/><rect x="9" y="9" width="6" height="6" rx="1.2"/></svg>
+          </button>
+          <button class="view-btn" type="button" aria-pressed="false" aria-label="Список" title="Список">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="2.5" rx="1"/><rect x="1" y="6.75" width="14" height="2.5" rx="1"/><rect x="1" y="11.5" width="14" height="2.5" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="lib-grid">${saved}</div>
     </div>
   `;
